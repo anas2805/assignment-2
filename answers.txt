@@ -1,0 +1,46 @@
+CSE233 Assignment 2 - Answers
+
+1) Lab-5 code examples
+
+process_creation.c
+This program uses fork() to create a child process.
+fork() returns 0 in the child, the child PID in the parent,
+and -1 if it fails.
+getpid() prints the PID of each process.
+The order of the two print statements is not fixed.
+
+file1.c and file2.c
+file1.c defines the function hello().
+file2.c declares hello() and calls it from main.
+Compiling both files together lets the linker connect the
+call in file2.c with the definition in file1.c.
+Command used: gcc file1.c file2.c -o output_program
+
+simple_program.c
+Just prints one line. It is used with ldd to show which
+shared libraries the program needs when it runs.
+
+2) Linker
+The linker takes object files and libraries and combines them
+into one executable. It resolves symbols like hello() that are
+declared in one file but defined in another, and it fixes
+addresses so the program can run.
+
+3) Loader
+The loader is part of the OS. It loads the executable into
+memory, sets up the process, loads shared libraries, and starts
+the program at its entry point.
+The linker builds the executable. The loader runs it.
+
+4) Commands used
+make
+./process_creation
+./output_program
+./simple_program
+ldd ./simple_program
+sleep 300 &
+jobs
+ps aux | grep sleep
+kill <PID>
+kill -STOP <PID>
+kill -CONT <PID>
